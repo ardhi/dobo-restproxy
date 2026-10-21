@@ -33,6 +33,7 @@ async function waibuAdapterFactory () {
           if (isString(options.refs)) options.refs = [options.refs]
           opts.headers[conn.options.version >= '2.2' ? 'X-Refs' : 'X-Rels'] = options.refs.join(',')
         }
+        opts.headers['X-Attachments'] = options.attachments ? 'true' : 'false'
       }
       if (conn.options.version < '2.2' && ['aggregate', 'histogram'].includes(action) && has(opts.params, 'field')) {
         opts.params.fields = opts.params.field

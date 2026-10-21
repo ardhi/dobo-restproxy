@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-10-21
+
+- [2.6.0] Add support for `_attachments`
+
 ## 2026-08-18
 
 - [2.5.0] Update things to match `dobo@2.38.0`

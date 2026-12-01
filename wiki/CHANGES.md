@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-01
+
+- [2.6.1] Bug fix in `waibu.js`
+
 ## 2026-10-21
 
 - [2.6.0] Add support for `_attachments`

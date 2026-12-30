@@ -115,7 +115,7 @@ async function restproxyAdapterFactory () {
     async _prepFetch (action, model, idOrFilter, bodyOrParams, options = {}) {
       const { callHandler } = this.app.bajo
       const { replaceRegexInJson } = this.app.dobo
-      const { pick, cloneDeep, invert, has, isEmpty } = this.app.lib._
+      const { pick, cloneDeep, invert, has } = this.app.lib._
       const { isSet } = this.app.lib.aneka
       const { options: conn } = model.connection
       const opts = pick(conn, ['qsKeys', 'responseKeys'])
@@ -128,8 +128,9 @@ async function restproxyAdapterFactory () {
       url = `${conn.url.base}/${url}`.replace('{modelName}', name)
       if (!isPlainObject(idOrFilter)) url = url.replace('{id}', idOrFilter)
       else {
-        if (!isEmpty(idOrFilter.orgQuery)) idOrFilter.query = idOrFilter.orgQuery
-        if (!isEmpty(idOrFilter.orgSearch)) idOrFilter.search = idOrFilter.orgSearch
+        // TODO: string siteId, userId, teamId, etc if necessary. Might get setting from dobo connection/model config
+        // if (!isEmpty(idOrFilter.orgQuery)) idOrFilter.query = idOrFilter.orgQuery
+        // if (!isEmpty(idOrFilter.orgSearch)) idOrFilter.search = idOrFilter.orgSearch
         if (bodyOrParams) {
           const items = await this._transform(bodyOrParams, model, true)
           if (['POST', 'PUT'].includes(method)) opts.body = items
@@ -208,7 +209,6 @@ async function restproxyAdapterFactory () {
     async findRecord (model, filter = {}, options = {}) {
       const { isEmpty } = this.app.lib._
       const { url, opts, ext, dataKey } = await this._prepFetch('find', model, filter, null, options)
-
       const resp = await this.plugin.fetch(url, opts, ext)
       const data = await this._transform(isEmpty(dataKey) ? resp : resp[dataKey], model)
       const result = {
@@ -223,7 +223,7 @@ async function restproxyAdapterFactory () {
     }
 
     async countRecord (model, filter = {}, options = {}) {
-      const resp = this.findRecord(model, filter, options)
+      const resp = await this.findRecord(model, filter, options)
       return { data: resp.count }
     }
   }

@@ -1,6 +1,6 @@
 {
   "name": "dobo-restproxy",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "description": "REST Api Proxy adapter for Dobo",
   "main": "index.js",
   "scripts": {
